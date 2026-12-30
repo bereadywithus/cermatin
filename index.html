@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Out UTBK - Literasi Bahasa Inggris</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Subtle custom scrollbars for split-screen reading panels */
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .view-transition {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .option-card {
+      transition: all 0.15s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- =========================================================
+       VIEW 1: OPENING PAGE (WELCOME SCREEN)
+  ========================================================== -->
+  <main id="view-opening" class="view-transition flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+      <div class="h-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-500"></div>
+
+      <div class="p-6 sm:p-10">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            UTBK Training Test
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
+            Difficulty: Medium to High
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">
+          Try Out UTBK - Literasi Bahasa Inggris
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 mb-8">
+          Please review your test details below before starting.
+        </p>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Student</p>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Rafid Akhdan</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Teacher</p>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Ghani</p>
+          </div>
+          <div class="sm:col-span-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Skill</p>
+            <p class="text-base font-semibold text-slate-800 mt-0.5">Ide utama dan informasi spesifik, multi teks</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Date</p>
+            <p class="text-sm font-medium text-slate-700 mt-0.5">30 December 2026</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Duration &amp; Format</p>
+            <p class="text-sm font-medium text-slate-700 mt-0.5">30 Minutes &bull; 23 Questions (3 Paired Text Sets)</p>
+          </div>
+        </div>
+
+        <!-- Set Overview -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 text-xs">
+          <div class="p-3 rounded-xl border border-indigo-100 bg-indigo-50/50">
+            <p class="font-bold text-indigo-700">Set 1: Texts 1 &amp; 2</p>
+            <p class="text-slate-600 mt-0.5">Questions 1–7 (Local Products)</p>
+          </div>
+          <div class="p-3 rounded-xl border border-blue-100 bg-blue-50/50">
+            <p class="font-bold text-blue-700">Set 2: Texts 3 &amp; 4</p>
+            <p class="text-slate-600 mt-0.5">Questions 8–15 (AI &amp; Employment)</p>
+          </div>
+          <div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/50">
+            <p class="font-bold text-emerald-700">Set 3: Texts 5 &amp; 6</p>
+            <p class="text-slate-600 mt-0.5">Questions 16–23 (Oil Wells &amp; Minerals)</p>
+          </div>
+        </div>
+
+        <!-- Important Notice Box -->
+        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-blue-50/80 border border-blue-200/80 mb-8">
+          <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-sm text-blue-900 leading-relaxed">
+            <p class="font-semibold mb-1">Important Test Instructions:</p>
+            <p>
+              There are <strong>23 questions across 3 paired text sets (6 texts total)</strong>. The test runs for exactly <strong>30 minutes</strong>. When the timer reaches <strong>00:00</strong>, it will <strong>automatically close and submit</strong>, and your answers will be <strong>automatically graded</strong>.
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="btn-start-test"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-base shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Start Test</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: TEST INTERFACE (SPLIT-SCREEN LAPTOP LAYOUT)
+  ========================================================== -->
+  <div id="view-test" class="hidden flex-col h-screen overflow-hidden">
+    <!-- Top Sticky Header -->
+    <header class="flex-shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-4 z-20 shadow-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+          UT
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            Try Out UTBK - Literasi Bahasa Inggris
+          </h1>
+          <p id="header-progress" class="text-xs text-slate-500 font-medium">
+            Question 1 of 23
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+        <!-- Live Countdown Timer -->
+        <div
+          id="timer-badge"
+          class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-sm sm:text-base font-bold transition-colors"
+          title="Remaining time"
+        >
+          <svg class="w-4 h-4 text-slate-500" id="timer-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">30:00</span>
+        </div>
+
+        <!-- Finish & Submit Button -->
+        <button
+          id="btn-header-submit"
+          type="button"
+          class="px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer"
+        >
+          Finish &amp; Submit
+        </button>
+      </div>
+    </header>
+
+    <!-- Split-Screen Body -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+      <!-- LEFT PANEL: Dynamic Paired Reading Passages -->
+      <section class="w-full lg:w-[54%] xl:w-[55%] flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 bg-white min-h-0 h-1/2 lg:h-full">
+        <!-- Passage Switcher Tabs (Dynamically shows the 2 texts for the current set) -->
+        <div class="flex-shrink-0 px-4 sm:px-6 pt-3 pb-2 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl">
+            <button
+              type="button"
+              data-passage-tab="both"
+              class="passage-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-700 shadow-sm cursor-pointer"
+            >
+              Both Texts
+            </button>
+            <button
+              type="button"
+              id="tab-first-label"
+              data-passage-tab="first"
+              class="passage-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer"
+            >
+              Text 1
+            </button>
+            <button
+              type="button"
+              id="tab-second-label"
+              data-passage-tab="second"
+              class="passage-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer"
+            >
+              Text 2
+            </button>
+          </div>
+          <span id="passage-set-indicator" class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
+            Set 1 &bull; Texts 1 &amp; 2
+          </span>
+        </div>
+
+        <!-- Scrollable Passage Text Container -->
+        <div id="passage-scroll-container" class="flex-1 overflow-y-auto custom-scroll p-5 sm:p-7 space-y-8 text-[15px] leading-[1.78] text-slate-700">
+          <article id="passage-first-article" class="space-y-4"></article>
+          <article id="passage-second-article" class="space-y-4"></article>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Question, Options & Navigator -->
+      <section class="w-full lg:w-[46%] xl:w-[45%] flex flex-col bg-slate-50 min-h-0 h-1/2 lg:h-full">
+        <!-- Quick Question Navigator Strip (1–23 grouped by set) -->
+        <div class="flex-shrink-0 px-4 sm:px-5 py-3 bg-white border-b border-slate-200 space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <span>Question Navigator (1–23)</span>
+            <span id="answered-count-label" class="text-indigo-600">0 / 23 Answered</span>
+          </div>
+          <div id="question-navigator" class="space-y-1.5 max-h-24 overflow-y-auto custom-scroll pr-1">
+            <!-- Grouped rows injected by JS -->
+          </div>
+        </div>
+
+        <!-- Question Body (Scrollable) -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-5 sm:p-7">
+          <div id="question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span id="q-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">
+                  Question 1
+                </span>
+                <span id="q-set-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+                  Texts 1 &amp; 2
+                </span>
+              </div>
+              <span id="q-type-badge" class="text-xs font-medium text-slate-400">
+                Multiple Choice
+              </span>
+            </div>
+
+            <h3 id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+              <!-- Question prompt injected by JS -->
+            </h3>
+
+            <!-- Dynamic Answer Input Area -->
+            <div id="q-options-container" class="space-y-3">
+              <!-- Radio cards or numeric input injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="flex-shrink-0 px-5 sm:px-7 py-4 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
+          <button
+            id="btn-prev"
+            type="button"
+            class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+            </svg>
+            Back
+          </button>
+
+          <button
+            id="btn-next"
+            type="button"
+            class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 cursor-pointer"
+          >
+            <span id="btn-next-label">Next</span>
+            <svg id="btn-next-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: RESULTS & STATISTICS PAGE
+  ========================================================== -->
+  <main id="view-results" class="hidden view-transition flex-1 flex-col items-center overflow-y-auto bg-slate-50">
+    <div style="max-width: 840px; width: 100%; margin: 0 auto; padding: 32px 24px;" class="flex flex-col gap-6">
+      <!-- 1. Header Summary Card -->
+      <div class="w-full bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-500"></div>
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                Test Completed
+              </span>
+              <span id="result-submit-mode" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                Submitted Manually
+              </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Try Out UTBK - Results Summary
+            </h1>
+            <p class="text-sm text-slate-500">
+              <strong class="text-slate-700">Rafid Akhdan</strong> &bull; Teacher: <strong class="text-slate-700">Ghani</strong> &bull; Skill: <em>Ide utama dan informasi spesifik, multi teks</em>
+            </p>
+          </div>
+
+          <button
+            id="btn-retake"
+            type="button"
+            class="self-start sm:self-center flex-shrink-0 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Retake Test
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Total Score Card -->
+      <div class="w-full bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Score (Correct Answers)</p>
+            <div class="mt-1 flex items-baseline gap-3 flex-wrap">
+              <span id="stat-fraction" class="text-4xl sm:text-5xl font-extrabold text-indigo-600">0 / 23</span>
+              <span id="stat-percentage" class="text-xl sm:text-2xl font-bold text-slate-400">(0%)</span>
+            </div>
+          </div>
+          <p id="stat-grade-label" class="text-sm font-medium text-slate-500">Keep practicing!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-100">
+          <div class="flex items-center justify-between sm:flex-col sm:items-start gap-1 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Correct</span>
+            <span id="stat-correct" class="text-2xl font-extrabold text-emerald-600">0</span>
+          </div>
+          <div class="flex items-center justify-between sm:flex-col sm:items-start gap-1 p-3.5 rounded-xl bg-rose-50/70 border border-rose-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-700">Incorrect / Blank</span>
+            <span id="stat-incorrect" class="text-2xl font-extrabold text-rose-600">0</span>
+          </div>
+          <div class="flex items-center justify-between sm:flex-col sm:items-start gap-1 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Time Taken</span>
+            <span id="stat-time-taken" class="text-2xl font-extrabold text-slate-800 font-mono">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Ranked Performance by Passage Set (Highest to Lowest) -->
+      <div class="w-full bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Ranked Performance by Passage Set</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Ordered from highest accuracy score to lowest.</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">3 Sets &bull; 23 Total Questions</span>
+        </div>
+        <div id="set-breakdown-grid" class="flex flex-col gap-3.5">
+          <!-- Ranked set breakdown cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- 4. Focus & Struggle Report -->
+      <div class="w-full rounded-2xl border border-amber-200 bg-amber-50/70 p-6 shadow-sm">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <h2 class="text-base font-bold text-slate-900">Focus &amp; Struggle Report</h2>
+            <p id="struggle-report-text" class="text-sm text-slate-700 leading-relaxed">
+              <!-- Diagnostic report injected by JS -->
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       CUSTOM CONFIRMATION MODAL (No native alert/confirm)
+  ========================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 view-transition">
+      <div class="w-11 h-11 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Submit Test Now?</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 leading-relaxed mb-6">
+        Are you sure you want to finish and submit your test?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          id="btn-modal-cancel"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Keep Working
+        </button>
+        <button
+          id="btn-modal-confirm"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer"
+        >
+          Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TIME'S UP OVERLAY
+  ========================================================== -->
+  <div id="timesup-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 text-center view-transition">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-1">Time's Up!</h3>
+      <p class="text-sm text-slate-600">
+        Your 30-minute session has ended. Automatically grading your answers...
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. PAIRED PASSAGE SETS (6 TEXTS TOTAL)
+    // =========================================================
+    const PASSAGE_SETS = {
+      1: {
+        id: 1,
+        label: 'Texts 1 & 2',
+        topic: 'Local Products',
+        shortRange: 'Q1–7',
+        badgeText: 'Set 1 • Texts 1 & 2',
+        first: {
+          label: 'Text 1',
+          subtitle: 'Economic & Environmental Aspects of Local Products',
+          badgeClass: 'bg-indigo-50 text-indigo-700',
+          pLabelClass: 'text-indigo-600/80 bg-indigo-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'Local products are goods produced, processed, or manufactured within a particular region or country. They can range from agricultural products and traditional foods to clothing, furniture, cosmetics, and handicrafts. Some are made by small family businesses, while others come from larger companies that rely on materials or workers from the surrounding area. Although consumers often choose products based on price, quality, or convenience, the origin of a product can also influence what happens beyond the point of purchase. This makes choosing local products a meaningful alternative to buying imported goods.' },
+            { num: 'P2', text: 'Consider what happens when people regularly spend their money on goods made by nearby businesses. A farmer who sells produce to local markets, for example, receives income that can be spent on equipment, transportation, or other services in the same area. <strong>A small clothing manufacturer may similarly use its earnings to hire additional workers or purchase materials from nearby suppliers.</strong> As money moves between these businesses and individuals, it can circulate within the community. Over time, this activity can provide smaller producers with opportunities to expand and become more established.' },
+            { num: 'P3', text: "The distance between a product's place of production and its final consumer can also affect its environmental impact. Imported goods may pass through several stages of transportation before reaching a store. Each stage requires energy and can contribute to greenhouse gas emissions. Local products may still have environmental impacts, since production methods and packaging also matter, but shorter distribution routes can reduce transportation needs." }
+          ]
+        },
+        second: {
+          label: 'Text 2',
+          subtitle: 'Consumer Perceptions & Choices',
+          badgeClass: 'bg-blue-50 text-blue-700',
+          pLabelClass: 'text-blue-600/80 bg-blue-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'Walking through a supermarket or browsing an online marketplace, consumers are often surrounded by products made in different parts of the world. Although locally produced goods may be readily available, many people still choose products from elsewhere. Their decisions are influenced by more than simply what is available on the shelf.' },
+            { num: 'P2', text: "Perceptions of quality play a major role in these choices. Consumers often wonder whether locally made goods can offer the same durability and performance as those manufactured abroad. Purchasing decisions are frequently guided less by a product's true quality and more by what consumers anticipate from it." },
+            { num: 'P3', text: 'Price expectations present another significant consideration. It is easy to assume that local items should carry lower price tags simply because they travel shorter distances to reach store shelves. In reality, smaller local businesses often incur higher per-unit production costs, which can push their prices up to—or even past—those of mass-produced foreign alternatives. When cost becomes the primary deciding factor, these price dynamics can lead shoppers away from local options.' },
+            { num: 'P4', text: "Broader psychological associations around <strong>prestige</strong> also color consumer preferences. Many people subtly link foreign-made items with elevated social status. As a result, shoppers may bypass local goods not because of any proven defect, but because of underlying assumptions tied to a product's country of origin." }
+          ]
+        }
+      },
+      2: {
+        id: 2,
+        label: 'Texts 3 & 4',
+        topic: 'AI & Employment',
+        shortRange: 'Q8–15',
+        badgeText: 'Set 2 • Texts 3 & 4',
+        first: {
+          label: 'Text 3',
+          subtitle: 'AI Adoption & Employer Headcount Decisions',
+          badgeClass: 'bg-indigo-50 text-indigo-700',
+          pLabelClass: 'text-indigo-600/80 bg-indigo-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'Very few employers say that AI is a major factor in decisions to reduce headcount. Just 11% of AI-adopting employers report a reduction in headcount over the past year and just 9% of those employers say that AI played a major role in this reduction, while 64% say that AI played no role and 24% say that it played a minor role but that it was mostly other factors. That just 1% of AI-adopting employers say that AI played a major role in headcount reductions may help explain why employment rates remain high in most OECD countries.' },
+            { num: 'P2', text: 'More than three times as many report an increase (39%) than a decrease (11%). Non-adopting employers are roughly equally likely to report a decrease (12%). These patterns appear roughly consistent with high aggregate employment rates across the OECD, even if direct comparison is prevented due to the impossibility of surveying employers that ceased operations. 7% of AI-adopting employers reporting an increase in headcount say that AI played a major role, roughly mirroring the views among those experiencing a headcount reduction and reinforcing the idea that other factors are driving overall employment trends.' },
+            { num: 'P3', text: 'Larger employers are more likely to attribute decisions to reduce headcount to AI. Employers with 250 or more employees are more likely (19%) as employers with 50 to 249 employees (13%) and three times as likely as employers with under 50 employees (6%) to say that AI played a major role in headcount reductions, although there is little difference in the likelihood to report headcount reductions in the first place. This difference may reflect the more mature and extensive use of AI in larger employers. The surveys show that larger employers are more likely to have adopted AI before the public launch of ChatGPT, to use AI across a wider range of business activities, and to use AI in core business activities (i.e. producing goods or delivering services). Understanding that AI-related headcount reductions are more likely in larger employers with more extensive AI use can help policymakers implement effective support for displaced workers today while also anticipating that displacement risk may increase as the technology matures.' }
+          ]
+        },
+        second: {
+          label: 'Text 4',
+          subtitle: 'AI Impacts on Early-Career & Low-Skilled Workers',
+          badgeClass: 'bg-blue-50 text-blue-700',
+          pLabelClass: 'text-blue-600/80 bg-blue-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'Where AI plays any role in headcount reductions (major or minor), the impact appears to fall disproportionately on early-career and low-skilled workers. 47% of employers reporting AI-related headcount reductions say that early-career employees have been more impacted by reductions than advanced-career employees, compared to just 9% that say the opposite, although many report both groups are equally impacted (44%). Employers are also more likely to implement AI-related headcount reductions through hiring freezes (38%) than through redundancies (28%), while 31% report using both approaches.' },
+            { num: 'P2', text: 'Together, these findings suggest that the initial negative employment effects of AI, although rare, may be concentrated among labour market entrants and younger workers rather than existing employees. If these early signs of weaker early-career hiring are sustained, this could have important policy implications, including higher youth unemployment, erosion of the traditional career ladder and future skill and labour shortages. It could also weaken the connection between education systems and labour market opportunities by making it harder for young people to convert formal qualifications into meaningful early-career employment. These impacts are still small. For context, only 1.7% of AI-adopting employers report AI-related headcount reductions that impacted early-career employees more than others. A practical implication is that further analysis of this subset of the sample by country or industry is not feasible.' },
+            { num: 'P3', text: 'Policymakers will need to monitor these trends while recognising that AI is one of several forces reshaping early-career employment opportunities. The 2026 OECD Employment Outlook shows that unemployment rates for young graduates in some OECD countries have been deteriorating relative to overall unemployment rates for at least a decade, i.e. well before the public launch of ChatGPT in late 2022. This suggests that longer-term structural changes in technology and skill needs, including growing digital offshoring and remote work and the diminishing signalling value of formal qualifications, are at play. AI may be reinforcing these trends even if it did not initiate them.' }
+          ]
+        }
+      },
+      3: {
+        id: 3,
+        label: 'Texts 5 & 6',
+        topic: 'Repurposing Oil Wells for Critical Minerals',
+        shortRange: 'Q16–23',
+        badgeText: 'Set 3 • Texts 5 & 6',
+        first: {
+          label: 'Text 5',
+          subtitle: 'Repurposing Oil & Gas Wells for Critical Minerals',
+          badgeClass: 'bg-indigo-50 text-indigo-700',
+          pLabelClass: 'text-indigo-600/80 bg-indigo-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'The mine of the future may look a lot like the oil well of the past. Researchers are exploring whether the vast network of oil and gas wells drilled across the United States can be repurposed to extract critical minerals from the rock formations below—elements the U.S. needs for solar cells and electric vehicles and, for now, has to import from China and other countries.' },
+            { num: 'P2', text: 'The idea builds on fracking: pumping huge volumes of fluid into underground rock layers to fracture them and bring oil, gas, and wastewater back to the surface. It’s long been known that those fluids can pick up trace amounts of metals such as lithium and uranium along the way. Researchers at the Pacific Northwest National Laboratory (PNNL) and the University of Oklahoma (OU) now want to make that process more selective, adding chemicals to the fluids to dissolve specific minerals from the rock. The team plans to escalate its efforts with 2 years of funding from the Department of Energy’s Mine of the Future program, starting this month. This is “precision mining in the subsurface,” says Todd Schaef, a chief scientist at PNNL. “We have to go after these low-grade ores.”' },
+            { num: 'P3', text: 'The concentrations of critical minerals in individual oil and gas reservoirs are minute. But the sheer scale of the U.S. oil patch, with more than 900,000 active wellheads that tap a vast acreage, could compensate. Oil wells could produce <strong>up to 500 million tons of critical minerals</strong>, assuming mining of 5% of the reservoir volume and 1% recovery of the minerals, the group estimates in a paper published last month in Environmental Science & Technology.' },
+            { num: 'P4', text: '“There is a lot of potential for this kind of coproduction,” says Daniel Bain, an environmental scientist at the University of Pittsburgh. But he cautions that pushing fluids with exotic chemicals through fractured rock and retrieving metal-laden wastewater raises a familiar challenge for the industry—keeping potentially contaminated water out of drinking water formations and watersheds.' }
+          ]
+        },
+        second: {
+          label: 'Text 6',
+          subtitle: 'Core Analysis, Lithium Extraction & Clean Technology',
+          badgeClass: 'bg-blue-50 text-blue-700',
+          pLabelClass: 'text-blue-600/80 bg-blue-50/70',
+          paragraphs: [
+            { num: 'P1', text: 'The study’s resource estimate is more than a back-of-the-envelope guess, says Yuntian Teng, a geochemist at PNNL who led the work. To learn what’s locked in the rock, the researchers analyzed core samples from 13 major oil-bearing formations. They bombarded each core with x-rays, causing elements in the rock to fluoresce at characteristic energies. From the signals, the researchers could estimate the abundance of 15 target elements. The results varied widely by formation. Parts of the Permian Basin, a major formation in Texas, were rich in vanadium, titanium, and nickel, whereas manganese popped out in the Uinta shale formation in Utah and Colorado. “There’s a huge potential,” Teng says.' },
+            { num: 'P2', text: 'Lithium is the <strong>low-hanging fruit</strong> for so-called in situ mining because wastewater readily dissolves it from rock. “Lithium, you can sneeze on it and it’ll get into solution,” Bain says. Hood Whitson, CEO of Element3, says his startup has already built a commercial plant in Midland, Texas, that adds aluminum hydroxide to 35,000 barrels a day of oil-and-gas wastewater. The aluminum hydroxide captures the dissolved lithium, which can later be released with hot water. Other companies are trying to extract lithium from brines at geothermal power plants before the water is pumped back underground.' },
+            { num: 'P3', text: 'Polites’s team envisions flushing a reservoir with different engineered fluids in successive passes, each targeting a different mineral. The mining could happen alongside oil-and-gas production, or prospectors could target the 80% of wellheads that are marginal and unproductive, Dang says. By making wastewater more valuable, the team hopes to encourage its proper treatment and reuse. “We have an incredible water crisis in the United States,” Polites says.' },
+            { num: 'P4', text: 'If the world wants to limit more human-driven global warming, oil and gas drilling will need to slow. But in the meantime, taking advantage of fossil fuel production to extract minerals needed for clean technologies could be part of the solution, Whitson says. “We’re taking the waste of the fossil economy to support our future material needs.”' }
+          ]
+        }
+      }
+    };
+
+    // =========================================================
+    // 2. ALL 23 QUESTIONS & VERIFIED ANSWER KEY
+    // =========================================================
+    const QUESTIONS = [
+      // --- SET 1: Texts 1 & 2 (Q1–7) ---
+      {
+        id: 1, setId: 1, type: 'mcq',
+        prompt: 'Where in the texts is it mentioned that local products travel shorter distances to reach consumers?',
+        options: [
+          { key: 'A', text: 'Text 1 Paragraph 1 and Text 2 Paragraph 1' },
+          { key: 'B', text: 'Text 1 Paragraph 2 and Text 2 Paragraph 2' },
+          { key: 'C', text: 'Text 1 Paragraph 3 and Text 2 Paragraph 3' },
+          { key: 'D', text: 'Text 1 Paragraph 3 and Text 2 Paragraph 2' },
+          { key: 'E', text: 'Text 1 Paragraph 2 and Text 2 Paragraph 3' }
+        ],
+        correct: 'C',
+        explanation: 'Text 1 P3 mentions "shorter distribution routes" and Text 2 P3 mentions "they travel shorter distances to reach store shelves".'
+      },
+      {
+        id: 2, setId: 1, type: 'mcq',
+        prompt: 'What is the difference between Text 1 and Text 2?',
+        options: [
+          { key: 'A', text: 'Both texts discuss buying local products, with Text 1 focusing on its benefits and Text 2 on why people may not choose them.' },
+          { key: 'B', text: 'Both texts examine local products, with Text 1 highlighting their economic impact and Text 2 discussing their perceived quality.' },
+          { key: 'C', text: 'Both texts explore local products, with Text 1 presenting reasons to purchase them and Text 2 presenting reasons to avoid them.' },
+          { key: 'D', text: 'Both texts talk about buying local products, with Text 1 emphasizing their importance and Text 2 their various impacts.' },
+          { key: 'E', text: 'Both texts focus on local products, with Text 1 describing their positive effects and Text 2 discussing their limitations.' }
+        ],
+        correct: 'A',
+        explanation: 'Text 1 explains the economic and environmental benefits of buying local, while Text 2 discusses consumer perceptions (quality, price, prestige) explaining why people may not choose them.'
+      },
+      {
+        id: 3, setId: 1, type: 'mcq',
+        prompt: "Which statement best reflects the author's supportive tone toward buying local products in Text 1?",
+        options: [
+          { key: 'A', text: 'Although consumers often choose products based on price, quality, or convenience, the origin of a product can also influence what happens beyond the point of purchase.' },
+          { key: 'B', text: 'This makes choosing local products a meaningful alternative to buying imported goods.' },
+          { key: 'C', text: 'A small clothing manufacturer may similarly use its earnings to hire additional workers or purchase materials from nearby suppliers.' },
+          { key: 'D', text: 'Imported goods may pass through several stages of transportation before reaching a store.' },
+          { key: 'E', text: 'Each stage requires energy and can contribute to greenhouse gas emissions.' }
+        ],
+        correct: 'B',
+        explanation: 'Calling local products a "meaningful alternative" directly reflects the author\'s positive, supportive stance.'
+      },
+      {
+        id: 4, setId: 1, type: 'mcq',
+        prompt: 'What does the pronoun "its" in “A small clothing manufacturer may similarly use its earnings…” in Text 1 paragraph 2 refer to?',
+        options: [
+          { key: 'A', text: 'A farmer' },
+          { key: 'B', text: 'A local market' },
+          { key: 'C', text: 'Selling product' },
+          { key: 'D', text: 'A small clothing manufacturer' },
+          { key: 'E', text: 'Buying local products' }
+        ],
+        correct: 'D',
+        explanation: 'The singular possessive pronoun "its" refers directly to the subject of the clause, "A small clothing manufacturer".'
+      },
+      {
+        id: 5, setId: 1, type: 'mcq',
+        prompt: "What does the text imply about consumers' concerns regarding products? Many consumers ....",
+        options: [
+          { key: 'A', text: 'view local products as having lower quality' },
+          { key: 'B', text: 'find imported products more durable than local ones' },
+          { key: 'C', text: 'think imported products are more affordable with better quality' },
+          { key: 'D', text: 'tend to compare products mainly according to their manufacturing cost' },
+          { key: 'E', text: 'believe that local products lack prestige since they offer poor performance' }
+        ],
+        correct: 'A',
+        explanation: 'Text 2 P2 notes that consumers often wonder whether locally made goods can offer the same durability and performance as foreign ones.'
+      },
+      {
+        id: 6, setId: 1, type: 'numeric',
+        prompt: 'According to Text 2, how many reasons explain why consumers may avoid purchasing locally made goods? (The answer must be a number: 1, 2, 3, 4, or 5)',
+        correct: '3',
+        explanation: 'Text 2 presents 3 main reasons: perceptions of quality (P2), price expectations (P3), and psychological associations around prestige (P4).'
+      },
+      {
+        id: 7, setId: 1, type: 'mcq',
+        prompt: 'The word "prestige" in the last paragraph of Text 2 is similar in meaning to…',
+        options: [
+          { key: 'A', text: 'price' },
+          { key: 'B', text: 'quality' },
+          { key: 'C', text: 'reliability' },
+          { key: 'D', text: 'reputation' },
+          { key: 'E', text: 'convenience' }
+        ],
+        correct: 'D',
+        explanation: 'In the context of "elevated social status", prestige is closest in meaning to reputation.'
+      },
+
+      // --- SET 2: Texts 3 & 4 (Q8–15) ---
+      {
+        id: 8, setId: 2, type: 'mcq',
+        prompt: 'Which of the following correctly compares paragraph 1 and paragraph 3 of Text 3?',
+        options: [
+          { key: 'A', text: 'Paragraph 1 talks about how AI has led many employers to cut staff, whereas paragraph 3 talks about why large employers cut more staff than small ones.' },
+          { key: 'B', text: 'Paragraph 1 talks about the limited role of AI in job cuts, whereas paragraph 3 talks about how large employers reduce headcount far more often than small ones.' },
+          { key: 'C', text: 'Paragraph 1 talks about the limited role of AI in job cuts, whereas paragraph 3 talks about how blaming job cuts on AI varies with employer size.' },
+          { key: 'D', text: 'Paragraph 1 talks about high employment rates in OECD countries, whereas paragraph 3 talks about support already given to displaced workers.' },
+          { key: 'E', text: 'Paragraph 1 talks about the number of employers that have adopted AI, whereas paragraph 3 talks about when large employers began using ChatGPT.' }
+        ],
+        correct: 'C',
+        explanation: 'Paragraph 3 says large and small employers differ little in how often they cut staff, so B is wrong.'
+      },
+      {
+        id: 9, setId: 2, type: 'mcq',
+        prompt: 'What is the main idea of Text 3?',
+        options: [
+          { key: 'A', text: 'AI has had no effect on the number of workers employed by companies in OECD countries over the past year.' },
+          { key: 'B', text: 'Employers that use AI are far more likely to increase than to reduce their headcount, mainly because of the benefits of AI.' },
+          { key: 'C', text: 'Large employers are the most likely to say that AI played a major role in their decisions to reduce headcount.' },
+          { key: 'D', text: 'High employment rates in OECD countries prove that AI will not displace a significant number of workers in the future.' },
+          { key: 'E', text: 'AI has so far played only a small part in headcount changes, although its role in job cuts is greater among large employers.' }
+        ],
+        correct: 'E',
+        explanation: 'It covers both the small role of AI and the difference by employer size. C is only one detail.'
+      },
+      {
+        id: 10, setId: 2, type: 'mcq',
+        prompt: 'What is the main idea of Text 4?',
+        options: [
+          { key: 'A', text: 'Although AI-related job cuts are still rare, they may hit early-career workers hardest, a trend that policymakers should watch.' },
+          { key: 'B', text: 'AI is the main cause of the rising unemployment among young graduates that has been observed in many OECD countries.' },
+          { key: 'C', text: 'Employers that introduce AI prefer to stop hiring new workers rather than to dismiss the workers they already have.' },
+          { key: 'D', text: 'Long-term structural changes, rather than AI, are responsible for the difficulties that early-career workers now face.' },
+          { key: 'E', text: 'Education systems must be reformed because formal qualifications no longer help young people to find employment.' }
+        ],
+        correct: 'A',
+        explanation: 'It combines the rarity, the early-career effect, and the advice to policymakers.'
+      },
+      {
+        id: 11, setId: 2, type: 'mcq',
+        prompt: 'How is Text 3 different from Text 4?',
+        options: [
+          { key: 'A', text: 'Text 3 discusses the negative effects of AI on employment, whereas Text 4 discusses its positive effects.' },
+          { key: 'B', text: 'Text 3 is based on data collected from employers, whereas Text 4 is based only on the writer’s personal opinion.' },
+          { key: 'C', text: 'Text 3 focuses on employers that have not adopted AI, whereas Text 4 focuses on employers that have adopted it.' },
+          { key: 'D', text: 'Text 3 examines how far AI affects headcount, whereas Text 4 examines which workers are affected and what this may mean.' },
+          { key: 'E', text: 'Text 3 is concerned with workers in large companies, whereas Text 4 is concerned with graduates in small companies.' }
+        ],
+        correct: 'D',
+        explanation: 'Text 3 is about how much AI matters; Text 4 is about who is affected.'
+      },
+      {
+        id: 12, setId: 2, type: 'mcq',
+        prompt: '“Just 11% of AI-adopting employers report a reduction in headcount over the past year and just 9% of those employers say that AI played a major role in this reduction.” (Text 3, paragraph 1) The words “those employers” refer to …',
+        options: [
+          { key: 'A', text: 'all the employers that have adopted AI.' },
+          { key: 'B', text: 'the AI-adopting employers that reported a reduction in headcount.' },
+          { key: 'C', text: 'all the employers in OECD countries that reduced their headcount.' },
+          { key: 'D', text: 'the employers that consider AI a major factor in reducing headcount.' },
+          { key: 'E', text: 'the employers that have not adopted AI but reduced their headcount.' }
+        ],
+        correct: 'B',
+        explanation: '“Those” points back to the 11% who reported a reduction.'
+      },
+      {
+        id: 13, setId: 2, type: 'mcq',
+        prompt: 'If 1,000 AI-adopting employers had taken part in the survey, how many would have reduced their headcount but said that AI played no role in the reduction?',
+        options: [
+          { key: 'A', text: '10' },
+          { key: 'B', text: '26' },
+          { key: 'C', text: '70' },
+          { key: 'D', text: '110' },
+          { key: 'E', text: '640' }
+        ],
+        correct: 'C',
+        explanation: '11% of 1,000 is 110, and 64% of 110 is about 70.'
+      },
+      {
+        id: 14, setId: 2, type: 'mcq',
+        prompt: 'Based on Text 4, who is most likely to be disadvantaged by the most common way of carrying out AI-related headcount reductions?',
+        options: [
+          { key: 'A', text: 'A new graduate whose target company has stopped recruiting for entry-level positions.' },
+          { key: 'B', text: 'A junior employee who is made redundant because software now performs her tasks.' },
+          { key: 'C', text: 'A senior manager who is made redundant after working for the company for many years.' },
+          { key: 'D', text: 'A junior employee who is dismissed and whose position is then left unfilled.' },
+          { key: 'E', text: 'An experienced worker who is required to attend training on a new AI tool.' }
+        ],
+        correct: 'A',
+        explanation: 'Hiring freezes (38%) are more common than redundancies (28%) or both together (31%).'
+      },
+      {
+        id: 15, setId: 2, type: 'mcq',
+        prompt: 'What can be inferred from Text 3 and Text 4 about the effect of AI on employment?',
+        options: [
+          { key: 'A', text: 'People who already have jobs are now in greater danger from AI than people looking for their first job.' },
+          { key: 'B', text: 'The employment prospects of young graduates will fully recover if companies stop adopting AI.' },
+          { key: 'C', text: 'Small employers are unlikely ever to reduce their headcount for reasons that are related to AI.' },
+          { key: 'D', text: 'The impact of AI on jobs has already reached its highest level in most OECD countries.' },
+          { key: 'E', text: 'The limited effects seen today do not guarantee that the impact of AI on jobs will remain limited.' }
+        ],
+        correct: 'E',
+        explanation: 'Both texts warn that the risk may grow or continue.'
+      },
+
+      // --- SET 3: Texts 5 & 6 (Q16–23) ---
+      {
+        id: 16, setId: 3, type: 'mcq',
+        prompt: 'Which of the following correctly compares paragraph 3 and paragraph 4 of Text 5?',
+        options: [
+          { key: 'A', text: 'Paragraph 3 talks about the high concentration of minerals in oil reservoirs, whereas paragraph 4 talks about the risk of water contamination.' },
+          { key: 'B', text: 'Paragraph 3 talks about how the size of the U.S. oil industry could make mining worthwhile, whereas paragraph 4 talks about an environmental concern.' },
+          { key: 'C', text: 'Paragraph 3 talks about the amount of minerals already produced by oil wells, whereas paragraph 4 talks about a scientist’s rejection of the idea.' },
+          { key: 'D', text: 'Paragraph 3 talks about the potential quantity of minerals in oil reservoirs, whereas paragraph 4 talks about how to clean contaminated drinking water.' },
+          { key: 'E', text: 'Paragraph 3 talks about the number of active wells needed for research, whereas paragraph 4 talks about the chemicals that make fracking safe.' }
+        ],
+        correct: 'B',
+        explanation: 'Paragraph 3 says concentrations are minute but scale could compensate; paragraph 4 raises water contamination.'
+      },
+      {
+        id: 17, setId: 3, type: 'mcq',
+        prompt: 'What is the main idea of Text 5?',
+        options: [
+          { key: 'A', text: 'Fracking, which is used to bring oil and gas to the surface, is a serious threat to drinking water in the United States.' },
+          { key: 'B', text: 'The United States no longer needs to import critical minerals because it can now extract them from its old oil wells.' },
+          { key: 'C', text: 'Researchers have proved that oil and gas wells can safely produce up to 500 million tons of critical minerals.' },
+          { key: 'D', text: 'Oil and gas wells might be able to supply critical minerals, a promising idea that also carries environmental risks.' },
+          { key: 'E', text: 'The mines of the future will be built where oil wells once operated, and they will replace oil production entirely.' }
+        ],
+        correct: 'D',
+        explanation: 'It includes both the potential and the caution. C turns an estimate into proof.'
+      },
+      {
+        id: 18, setId: 3, type: 'mcq',
+        prompt: 'What is the main idea of Text 6?',
+        options: [
+          { key: 'A', text: 'Lithium is the only mineral that can realistically be recovered from the wastewater produced by oil and gas wells.' },
+          { key: 'B', text: 'An analysis of core samples shows that the Permian Basin is the richest source of critical minerals in the United States.' },
+          { key: 'C', text: 'Research findings and early efforts suggest that oil and gas operations could also supply minerals for clean technologies.' },
+          { key: 'D', text: 'Oil and gas drilling should be expanded so that more minerals can be obtained for the development of clean technologies.' },
+          { key: 'E', text: 'Companies such as Element3 have already solved the water crisis by treating the wastewater from oil and gas wells.' }
+        ],
+        correct: 'C',
+        explanation: 'It covers the core analysis, the early efforts, and the clean-technology purpose.'
+      },
+      {
+        id: 19, setId: 3, type: 'mcq',
+        prompt: 'How is Text 5 different from Text 6?',
+        options: [
+          { key: 'A', text: 'Text 5 introduces the idea and its basis, whereas Text 6 presents research findings and ways of putting the idea into practice.' },
+          { key: 'B', text: 'Text 5 supports the idea of mining oil wells, whereas Text 6 argues against it because of its effect on the climate.' },
+          { key: 'C', text: 'Text 5 discusses only lithium and uranium, whereas Text 6 discusses only vanadium, titanium, nickel, and manganese.' },
+          { key: 'D', text: 'Text 5 focuses on the benefits of the method, whereas Text 6 focuses on the danger of polluting drinking water.' },
+          { key: 'E', text: 'Text 5 reports on research in the United States, whereas Text 6 reports on similar research in other countries.' }
+        ],
+        correct: 'A',
+        explanation: 'Text 5 explains the concept; Text 6 gives evidence and applications.'
+      },
+      {
+        id: 20, setId: 3, type: 'mcq',
+        prompt: '“It’s long been known that those fluids can pick up trace amounts of metals such as lithium and uranium along the way.” (Text 5, paragraph 2) The words “those fluids” refer to …',
+        options: [
+          { key: 'A', text: 'the oil, gas, and wastewater that are brought back to the surface.' },
+          { key: 'B', text: 'the chemicals that are added to dissolve specific minerals.' },
+          { key: 'C', text: 'the underground rock layers that are fractured by fracking.' },
+          { key: 'D', text: 'the trace amounts of metals such as lithium and uranium.' },
+          { key: 'E', text: 'the large volumes of liquid pumped into underground rock layers.' }
+        ],
+        correct: 'E',
+        explanation: 'The phrase points back to the “huge volumes of fluid” in the previous sentence.'
+      },
+      {
+        id: 21, setId: 3, type: 'mcq',
+        prompt: 'What can be inferred from the description of lithium as “the low-hanging fruit” for in situ mining?',
+        options: [
+          { key: 'A', text: 'Lithium is harmful to the people who work near oil and gas wastewater.' },
+          { key: 'B', text: 'Lithium is found in larger quantities than any other mineral in the rock.' },
+          { key: 'C', text: 'Lithium can be dissolved only after special chemicals have been added to it.' },
+          { key: 'D', text: 'Other target minerals are likely to be harder to extract from rock than lithium.' },
+          { key: 'E', text: 'Lithium is easily lost before it can be captured from the wastewater.' }
+        ],
+        correct: 'D',
+        explanation: 'If lithium is the easiest target, the others are likely to be more difficult.'
+      },
+      {
+        id: 22, setId: 3, type: 'mcq',
+        prompt: 'What can be inferred about the estimate of up to 500 million tons of critical minerals in Text 5?',
+        options: [
+          { key: 'A', text: 'It is the amount that U.S. oil wells are already producing every year.' },
+          { key: 'B', text: 'It depends on certain assumptions, so the amount actually recovered could be much smaller.' },
+          { key: 'C', text: 'It assumes that all the minerals in 5% of the reservoir volume can be recovered.' },
+          { key: 'D', text: 'It was calculated by carrying out trial mining at all 900,000 active wellheads.' },
+          { key: 'E', text: 'It shows that each oil well contains a high concentration of critical minerals.' }
+        ],
+        correct: 'B',
+        explanation: 'The figure says “up to” and assumes certain mining and recovery rates.'
+      },
+      {
+        id: 23, setId: 3, type: 'mcq',
+        prompt: 'What can be inferred from the two texts?',
+        options: [
+          { key: 'A', text: 'Oil and gas drilling will need to increase to meet the demand for clean technologies.' },
+          { key: 'B', text: 'Extracting minerals from oil wells will end the environmental problems caused by fossil fuels.' },
+          { key: 'C', text: 'Mineral extraction could give value to wells that contribute little to oil and gas production.' },
+          { key: 'D', text: 'Oil companies are currently more interested in producing minerals than oil and gas.' },
+          { key: 'E', text: 'A single engineered fluid can be used to recover every mineral from a reservoir.' }
+        ],
+        correct: 'C',
+        explanation: 'Text 6 says prospectors could target the 80% of wellheads that are marginal and unproductive.'
+      }
+    ];
+
+    // =========================================================
+    // 3. APPLICATION STATE
+    // =========================================================
+    const TOTAL_DURATION_SECONDS = 30 * 60; // 30 minutes
+    let currentIndex = 0;
+    let activeSetId = null;
+    let activePassageTab = 'both'; // 'both' | 'first' | 'second'
+    let userAnswers = {}; // { [questionId]: string }
+    let secondsRemaining = TOTAL_DURATION_SECONDS;
+    let timerInterval = null;
+    let testSubmitted = false;
+
+    // =========================================================
+    // 4. DOM REFERENCES
+    // =========================================================
+    const viewOpening = document.getElementById('view-opening');
+    const viewTest = document.getElementById('view-test');
+    const viewResults = document.getElementById('view-results');
+
+    const btnStartTest = document.getElementById('btn-start-test');
+    const btnHeaderSubmit = document.getElementById('btn-header-submit');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnNextLabel = document.getElementById('btn-next-label');
+    const btnNextIcon = document.getElementById('btn-next-icon');
+    const btnRetake = document.getElementById('btn-retake');
+
+    const timerBadge = document.getElementById('timer-badge');
+    const timerIcon = document.getElementById('timer-icon');
+    const timerDisplay = document.getElementById('timer-display');
+    const headerProgress = document.getElementById('header-progress');
+
+    const passageScrollContainer = document.getElementById('passage-scroll-container');
+    const passageFirstArticle = document.getElementById('passage-first-article');
+    const passageSecondArticle = document.getElementById('passage-second-article');
+    const tabFirstLabel = document.getElementById('tab-first-label');
+    const tabSecondLabel = document.getElementById('tab-second-label');
+    const passageSetIndicator = document.getElementById('passage-set-indicator');
+    const passageTabs = document.querySelectorAll('.passage-tab');
+
+    const questionNavigator = document.getElementById('question-navigator');
+    const answeredCountLabel = document.getElementById('answered-count-label');
+    const qBadge = document.getElementById('q-badge');
+    const qSetBadge = document.getElementById('q-set-badge');
+    const qTypeBadge = document.getElementById('q-type-badge');
+    const qText = document.getElementById('q-text');
+    const qOptionsContainer = document.getElementById('q-options-container');
+
+    const confirmModal = document.getElementById('confirm-modal');
+    const confirmModalText = document.getElementById('confirm-modal-text');
+    const btnModalCancel = document.getElementById('btn-modal-cancel');
+    const btnModalConfirm = document.getElementById('btn-modal-confirm');
+    const timesupOverlay = document.getElementById('timesup-overlay');
+
+    // =========================================================
+    // 5. HELPER FUNCTIONS
+    // =========================================================
+    function formatTime(totalSeconds) {
+      const clamped = Math.max(0, totalSeconds);
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(secondsRemaining);
+
+      timerBadge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-xl border font-mono text-sm sm:text-base font-bold transition-colors';
+      timerIcon.className = 'w-4 h-4';
+
+      if (secondsRemaining < 60) {
+        timerBadge.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700', 'animate-pulse');
+        timerIcon.classList.add('text-rose-600');
+      } else if (secondsRemaining < 180) {
+        // Under 3 minutes -> warning color
+        timerBadge.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-700');
+        timerIcon.classList.add('text-amber-600');
+      } else {
+        timerBadge.classList.add('bg-slate-100', 'border-slate-200', 'text-slate-800');
+        timerIcon.classList.add('text-slate-500');
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsRemaining = TOTAL_DURATION_SECONDS;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (testSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        secondsRemaining -= 1;
+        updateTimerUI();
+
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          handleAutoSubmit();
+        }
+      }, 1000);
+    }
+
+    function handleAutoSubmit() {
+      if (testSubmitted) return;
+      confirmModal.classList.add('hidden');
+      timesupOverlay.classList.remove('hidden');
+
+      setTimeout(() => {
+        timesupOverlay.classList.add('hidden');
+        submitAndGradeTest(true);
+      }, 1800);
+    }
+
+    function countAnswered() {
+      return QUESTIONS.filter((q) => {
+        const val = userAnswers[q.id];
+        return val !== undefined && String(val).trim() !== '';
+      }).length;
+    }
+
+    // =========================================================
+    // 6. PASSAGE RENDERING & AUTOMATIC SET SWITCHING
+    // =========================================================
+    function buildArticleHTML(data) {
+      const paragraphsHTML = data.paragraphs
+        .map(
+          (p) => `
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${data.pLabelClass}">${p.num}</span>
+            <p>${p.text}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide ${data.badgeClass}">${data.label}</span>
+          <h2 class="text-sm font-semibold text-slate-500">${data.subtitle}</h2>
+        </div>
+        ${paragraphsHTML}
+      `;
+    }
+
+    function applyPassageTabVisibility() {
+      passageTabs.forEach((t) => {
+        const isActive = t.dataset.passageTab === activePassageTab;
+        t.classList.toggle('bg-white', isActive);
+        t.classList.toggle('text-indigo-700', isActive);
+        t.classList.toggle('shadow-sm', isActive);
+        t.classList.toggle('text-slate-600', !isActive);
+      });
+
+      if (activePassageTab === 'both') {
+        passageFirstArticle.classList.remove('hidden');
+        passageSecondArticle.classList.remove('hidden');
+      } else if (activePassageTab === 'first') {
+        passageFirstArticle.classList.remove('hidden');
+        passageSecondArticle.classList.add('hidden');
+      } else {
+        passageFirstArticle.classList.add('hidden');
+        passageSecondArticle.classList.remove('hidden');
+      }
+    }
+
+    function renderPassageSetIfNeeded(setId) {
+      if (activeSetId === setId) return;
+      activeSetId = setId;
+      const setData = PASSAGE_SETS[setId];
+
+      tabFirstLabel.textContent = setData.first.label;
+      tabSecondLabel.textContent = setData.second.label;
+      passageSetIndicator.textContent = setData.badgeText;
+
+      passageFirstArticle.innerHTML = buildArticleHTML(setData.first);
+      passageSecondArticle.innerHTML = buildArticleHTML(setData.second);
+
+      // Reset to "Both Texts" and scroll to top on set change
+      activePassageTab = 'both';
+      applyPassageTabVisibility();
+      passageScrollContainer.scrollTop = 0;
+    }
+
+    passageTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activePassageTab = tab.dataset.passageTab;
+        applyPassageTabVisibility();
+      });
+    });
+
+    // =========================================================
+    // 7. NAVIGATOR & QUESTION RENDERING
+    // =========================================================
+    function renderNavigator() {
+      answeredCountLabel.textContent = `${countAnswered()} / ${QUESTIONS.length} Answered`;
+      questionNavigator.innerHTML = '';
+
+      [1, 2, 3].forEach((setId) => {
+        const setQuestions = QUESTIONS.filter((q) => q.setId === setId);
+        const setInfo = PASSAGE_SETS[setId];
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 flex-wrap';
+
+        const label = document.createElement('span');
+        label.className = 'w-16 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex-shrink-0';
+        label.textContent = setInfo.label;
+        row.appendChild(label);
+
+        setQuestions.forEach((q) => {
+          const idx = QUESTIONS.findIndex((item) => item.id === q.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = q.id;
+          const isCurrent = idx === currentIndex;
+          const isAnswered = userAnswers[q.id] !== undefined && String(userAnswers[q.id]).trim() !== '';
+
+          let classes = 'w-7 h-7 rounded-lg text-[11px] font-bold transition cursor-pointer border ';
+          if (isCurrent) {
+            classes += 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-200';
+          } else if (isAnswered) {
+            classes += 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100';
+          } else {
+            classes += 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100';
+          }
+
+          btn.className = classes;
+          btn.title = `Go to Question ${q.id} (${setInfo.label})`;
+          btn.addEventListener('click', () => {
+            currentIndex = idx;
+            renderCurrentQuestion();
+          });
+          row.appendChild(btn);
+        });
+
+        questionNavigator.appendChild(row);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const setInfo = PASSAGE_SETS[q.setId];
+
+      // Automatically switch left passage pane if needed
+      renderPassageSetIfNeeded(q.setId);
+
+      headerProgress.textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
+      qBadge.textContent = `Question ${q.id}`;
+      qSetBadge.textContent = setInfo.label;
+      qTypeBadge.textContent = q.type === 'mcq' ? 'Multiple Choice' : 'Numeric Short Answer';
+      qText.textContent = q.prompt;
+
+      qOptionsContainer.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        q.options.forEach((opt) => {
+          const isSelected = userAnswers[q.id] === opt.key;
+          const label = document.createElement('label');
+          label.className = `option-card flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer select-none ${
+            isSelected
+              ? 'border-indigo-600 bg-indigo-50/70 shadow-sm'
+              : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+          }`;
+
+          label.innerHTML = `
+            <input
+              type="radio"
+              name="q-${q.id}"
+              value="${opt.key}"
+              class="sr-only"
+              ${isSelected ? 'checked' : ''}
+            />
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 transition-colors ${
+              isSelected
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-100 text-slate-600 border border-slate-200'
+            }">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-relaxed ${
+              isSelected ? 'text-indigo-950 font-medium' : 'text-slate-700'
+            }">
+              ${opt.text}
+            </span>
+          `;
+
+          label.addEventListener('click', () => {
+            userAnswers[q.id] = opt.key;
+            renderCurrentQuestion();
+          });
+
+          qOptionsContainer.appendChild(label);
+        });
+      } else {
+        const currentVal = userAnswers[q.id] ?? '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-3';
+        wrapper.innerHTML = `
+          <label for="numeric-input-${q.id}" class="block text-sm font-medium text-slate-600">
+            Enter a single number (1, 2, 3, 4, or 5):
+          </label>
+          <input
+            id="numeric-input-${q.id}"
+            type="number"
+            min="1"
+            max="5"
+            step="1"
+            inputmode="numeric"
+            placeholder="e.g. 3"
+            value="${currentVal}"
+            class="w-full sm:w-48 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 outline-none text-lg font-bold text-slate-900 transition"
+          />
+          <p class="text-xs text-slate-400">Your answer is saved automatically as you type.</p>
+        `;
+
+        const inputEl = wrapper.querySelector('input');
+        inputEl.addEventListener('input', (e) => {
+          userAnswers[q.id] = e.target.value.trim();
+          renderNavigator();
+        });
+
+        qOptionsContainer.appendChild(wrapper);
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      const isLast = currentIndex === QUESTIONS.length - 1;
+      btnNextLabel.textContent = isLast ? 'Submit Test' : 'Next';
+      btnNext.className = isLast
+        ? 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 cursor-pointer'
+        : 'px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 cursor-pointer';
+      btnNextIcon.innerHTML = isLast
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />';
+
+      renderNavigator();
+    }
+
+    // =========================================================
+    // 8. GRADING & RESULTS PAGE
+    // =========================================================
+    function openSubmitModal() {
+      const unanswered = QUESTIONS.length - countAnswered();
+      if (unanswered > 0) {
+        confirmModalText.innerHTML = `You still have <strong class="text-amber-700">${unanswered} unanswered question${unanswered > 1 ? 's' : ''}</strong> out of ${QUESTIONS.length}. Are you sure you want to finish and submit now?`;
+      } else {
+        confirmModalText.textContent = `You have answered all ${QUESTIONS.length} questions. Are you sure you want to finish and submit your test?`;
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    function getOptionText(q, key) {
+      if (!key) return '—';
+      if (q.type === 'numeric') return key;
+      const found = q.options.find((o) => o.key === key);
+      return found ? `${found.key}. ${found.text}` : key;
+    }
+
+    function submitAndGradeTest(isAutoSubmitted = false) {
+      if (testSubmitted) return;
+      testSubmitted = true;
+      clearInterval(timerInterval);
+
+      const timeTakenSeconds = Math.max(1, TOTAL_DURATION_SECONDS - secondsRemaining);
+
+      let correctCount = 0;
+      let incorrectOrBlankCount = 0;
+
+      const setStats = {
+        1: { id: 1, correct: 0, incorrect: 0, unanswered: 0, total: 0 },
+        2: { id: 2, correct: 0, incorrect: 0, unanswered: 0, total: 0 },
+        3: { id: 3, correct: 0, incorrect: 0, unanswered: 0, total: 0 }
+      };
+
+      QUESTIONS.forEach((q) => {
+        const rawUserAns = userAnswers[q.id];
+        const userAns = rawUserAns !== undefined ? String(rawUserAns).trim() : '';
+        setStats[q.setId].total += 1;
+
+        if (userAns === '') {
+          incorrectOrBlankCount += 1;
+          setStats[q.setId].unanswered += 1;
+        } else if (userAns === String(q.correct)) {
+          correctCount += 1;
+          setStats[q.setId].correct += 1;
+        } else {
+          incorrectOrBlankCount += 1;
+          setStats[q.setId].incorrect += 1;
+        }
+      });
+
+      // Overall stats
+      const pct = ((correctCount / QUESTIONS.length) * 100).toFixed(1);
+      const formattedPct = pct.endsWith('.0') ? pct.slice(0, -2) + '%' : pct + '%';
+
+      document.getElementById('stat-percentage').textContent = `(${formattedPct})`;
+      document.getElementById('stat-fraction').textContent = `${correctCount} / ${QUESTIONS.length}`;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-incorrect').textContent = incorrectOrBlankCount;
+      document.getElementById('stat-time-taken').textContent = formatTime(timeTakenSeconds);
+
+      // Rank sets from HIGHEST percentage score to LOWEST percentage score
+      const rankedSets = Object.values(setStats).map((s) => {
+        const wrongTotal = s.incorrect + s.unanswered;
+        const setPct = (s.correct / s.total) * 100;
+        return { ...s, wrongTotal, setPct };
+      });
+      rankedSets.sort((a, b) => {
+        if (b.setPct !== a.setPct) return b.setPct - a.setPct;
+        return b.correct - a.correct;
+      });
+
+      // Render Ranked Passage Set breakdown cards
+      const setBreakdownGrid = document.getElementById('set-breakdown-grid');
+      setBreakdownGrid.innerHTML = '';
+      rankedSets.forEach((s, index) => {
+        const rank = index + 1;
+        const info = PASSAGE_SETS[s.id];
+        const displayPct = Math.round(s.setPct);
+        const rankBadgeClass =
+          rank === 1
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+            : rank === 2
+              ? 'bg-blue-100 text-blue-800 border-blue-200'
+              : 'bg-rose-100 text-rose-800 border-rose-200';
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${rankBadgeClass}">
+                #${rank}
+              </span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Set ${s.id}: ${info.label} &mdash; ${info.topic}</p>
+                <p class="text-xs text-slate-500">${info.shortRange} &bull; ${s.correct} / ${s.total} correct (${s.wrongTotal} incorrect/blank)</p>
+              </div>
+            </div>
+            <span class="text-xl font-extrabold text-indigo-600">${displayPct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex">
+            <div class="h-full bg-emerald-500" style="width: ${(s.correct / s.total) * 100}%"></div>
+            <div class="h-full bg-rose-500" style="width: ${(s.incorrect / s.total) * 100}%"></div>
+            <div class="h-full bg-slate-400" style="width: ${(s.unanswered / s.total) * 100}%"></div>
+          </div>
+        `;
+        setBreakdownGrid.appendChild(card);
+      });
+
+      // Struggle Report based strictly on which set(s) got the MOST incorrect/unanswered answers
+      const maxWrong = Math.max(...rankedSets.map((s) => s.wrongTotal));
+      const struggleReportEl = document.getElementById('struggle-report-text');
+      if (maxWrong === 0) {
+        struggleReportEl.innerHTML = 'Outstanding work! You answered every question correctly across all three sets with zero incorrect answers.';
+      } else {
+        const hardestSets = rankedSets.filter((s) => s.wrongTotal === maxWrong);
+        const setNamesHTML = hardestSets
+          .map((s) => {
+            const info = PASSAGE_SETS[s.id];
+            return `<strong>Set ${s.id} (${info.label}: ${info.topic})</strong>`;
+          })
+          .join(' and ');
+
+        struggleReportEl.innerHTML = `Based on your results, you struggled the most with ${setNamesHTML}, with <strong>${maxWrong} incorrect or unanswered question${maxWrong > 1 ? 's' : ''}</strong>. Consider focusing your next review on identifying main ideas, comparing paired passages, and locating specific information in this topic area.`;
+      }
+
+      const submitModeEl = document.getElementById('result-submit-mode');
+      if (isAutoSubmitted) {
+        submitModeEl.textContent = "Auto-Submitted (Time's Up)";
+        submitModeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+      } else {
+        submitModeEl.textContent = 'Submitted Manually';
+        submitModeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      const gradeLabel = document.getElementById('stat-grade-label');
+      const numPct = parseFloat(pct);
+      if (numPct === 100) gradeLabel.textContent = 'Outstanding! Perfect score.';
+      else if (numPct >= 80) gradeLabel.textContent = 'Great job! Strong comprehension.';
+      else if (numPct >= 60) gradeLabel.textContent = 'Good effort! Keep building consistency.';
+      else gradeLabel.textContent = 'Keep practicing! Focus on the set highlighted in the report below.';
+
+      viewTest.classList.add('hidden');
+      viewTest.classList.remove('flex');
+      viewResults.classList.remove('hidden');
+      viewResults.classList.add('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 9. EVENT LISTENERS
+    // =========================================================
+    btnStartTest.addEventListener('click', () => {
+      testSubmitted = false;
+      currentIndex = 0;
+      activeSetId = null;
+      userAnswers = {};
+      viewOpening.classList.add('hidden');
+      viewResults.classList.add('hidden');
+      viewTest.classList.remove('hidden');
+      viewTest.classList.add('flex');
+      renderCurrentQuestion();
+      startTimer();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderCurrentQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    btnHeaderSubmit.addEventListener('click', openSubmitModal);
+
+    btnModalCancel.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+
+    btnModalConfirm.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      submitAndGradeTest(false);
+    });
+
+    btnRetake.addEventListener('click', () => {
+      testSubmitted = false;
+      currentIndex = 0;
+      activeSetId = null;
+      userAnswers = {};
+      viewResults.classList.add('hidden');
+      viewResults.classList.remove('flex');
+      viewTest.classList.remove('hidden');
+      viewTest.classList.add('flex');
+      renderCurrentQuestion();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
